@@ -69,9 +69,6 @@
   sync = codereview sync
 
 [branch]
-  # Note that autoSetupMerge and autoSetupRebase are completely different and
-  # unrelated, despite the similar names.
-  autoSetupMerge = false
   autoSetupRebase = always
   sort = committerdate
 
