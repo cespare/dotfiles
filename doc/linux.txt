@@ -494,6 +494,35 @@ Now the networking should work, or if it doesn't use iwctl to connect.
 
 Next, install iwgtk. Clicking on the network icon in waybar should now work.
 
+# Useful NetworkManager (nmcli) commands
+
+I stick with NetworkManager on desktop; wifi usually stays unconfigured, but is
+occasionally needed.
+
+  nmcli device status
+  nmcli -f NAME,TYPE,DEVICE,AUTOCONNECT connection show
+  nmcli radio wifi
+
+The specific connection names in the following commands may change.
+
+Set up wifi connection for the first time:
+
+  nmcli device wifi list --rescan yes
+  nmcli --ask device wifi connect "SSID NAME HERE"
+
+Switch to Wifi only (persistent):
+
+  nmcli connection modify netplan-enp10s0 connection.autoconnect no
+  nmcli connection down netplan-enp10s0
+  nmcli radio wifi on
+  nmcli connection up "SSID NAME HERE"
+
+Switch back to wired only (persistent):
+
+  nmcli radio wifi off
+  nmcli connection modify netplan-enp10s0 connection.autoconnect yes
+  nmcli connection up netplan-enp10s0
+
 ------------- BELOW THIS LINE IS PROBABLY OUTDATED/UNNECESSARY -----------------
 
 # Waybar
