@@ -20,7 +20,6 @@
   s = status --short --branch --ignore-submodules=untracked
   c = commit
   a = add
-  sn = status --short --branch --untracked=no
   sw = switch
   wc = log --name-status
   l = log

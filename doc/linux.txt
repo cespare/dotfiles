@@ -116,6 +116,7 @@ Clone dotfiles:
   git remote add origin git@github.com:cespare/dotfiles.git
   git pull origin main
   git su
+  git config status.showUntrackedFiles no
 Install tree-sitter (see below).
 Clone neovim config:
   git clone git@github.com:cespare/nvim-config.git .config/nvim
